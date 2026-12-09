@@ -7,6 +7,7 @@
     "build": "ng build",
     "build:dev": "ng build --configuration development",
     "build:render": "ng build --configuration render",
+    "build:amplify": "node scripts/set-api-url.mjs && ng build --configuration amplify",
     "watch": "ng build --watch --configuration development",
     "test": "ng test --watch=false --browsers=ChromeHeadlessCI"
   },

@@ -41,9 +41,10 @@ services:
         generateValue: true
       - key: REGISTRO_ABIERTO
         value: "false"
-      # URL pública del frontend (cámbiala si Render le asigna otra)
+      # URL pública del frontend en Render (cámbiala si Render le asigna otra) y cualquier
+      # dominio de AWS Amplify Hosting (el frontend también puede publicarse allí, ver amplify.yml)
       - key: CORS_ALLOWED_ORIGINS
-        value: https://strattonapp-front.onrender.com
+        value: https://strattonapp-front.onrender.com,https://*.amplifyapp.com
       # El plan gratuito tiene 512 MB de RAM
       - key: JAVA_OPTS
         value: "-Xms64m -Xmx300m -XX:+UseSerialGC -Xss512k"

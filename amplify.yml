@@ -1,0 +1,23 @@
+# AWS Amplify Hosting: build del frontend Angular (monorepo, la app vive en Frontend/).
+# El backend sigue en Render; la URL de la API se fija en el build con la variable API_URL
+# (Amplify > App settings > Environment variables). Sin API_URL se usa la del backend de Render.
+# Falta configurar en la consola la regla de reescritura SPA (ver README, "Frontend en AWS Amplify").
+version: 1
+applications:
+  - appRoot: Frontend
+    frontend:
+      phases:
+        preBuild:
+          commands:
+            - nvm use 20 || true
+            - npm ci --no-audit --no-fund
+        build:
+          commands:
+            - npm run build:amplify
+      artifacts:
+        baseDirectory: dist/strattonapp-front/browser
+        files:
+          - '**/*'
+      cache:
+        paths:
+          - node_modules/**/*

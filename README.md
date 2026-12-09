@@ -119,6 +119,29 @@ solo ofrece PostgreSQL, la base de datos MySQL va en [Aiven](https://aiven.io/fr
 En el plan gratuito los servicios se duermen tras 15 minutos sin visitas: la primera petición
 después tarda alrededor de un minuto en responder.
 
+### Frontend en AWS Amplify Hosting (gratis) con el backend en Render
+
+Alternativa al frontend de Render: Amplify Hosting sirve el Angular como sitio estático (CDN, HTTPS
+y despliegue automático en cada push) y el backend sigue en Render, que es quien tiene Java y la base
+de datos. Amplify no ejecuta contenedores Java, así que el backend no puede ir ahí.
+
+1. **Backend:** despliega el backend en Render como en la sección anterior. Su `CORS_ALLOWED_ORIGINS`
+   ya admite cualquier dominio `https://*.amplifyapp.com` (ver [`render.yaml`](render.yaml)).
+2. **Amplify:** en la consola de AWS, *Amplify > Create new app > GitHub*, elige este repositorio y la
+   rama. En *Monorepo* marca la opción y pon `Frontend` como raíz de la app. Amplify detecta
+   [`amplify.yml`](amplify.yml) (instala dependencias y ejecuta `npm run build:amplify`).
+3. **URL de la API:** en *App settings > Environment variables* añade `API_URL` con la URL del backend
+   de Render más `/api`, por ejemplo `https://strattonapp-back.onrender.com/api`. Si no la defines se
+   usa esa misma por defecto (`Frontend/src/environments/environment.amplify.ts`).
+4. **Rutas de Angular:** en *App settings > Rewrites and redirects* añade una regla para que cualquier
+   ruta devuelva `index.html` (tipo `200 (Rewrite)`):
+   - Source: `</^[^.]+$|\.(?!(css|gif|ico|jpg|jpeg|js|png|txt|svg|woff|woff2|ttf|map|json|mp4|webp)$)([^.]+$)/>`
+   - Target: `/index.html`
+5. Lanza el despliegue y entra en la URL `https://main.<id>.amplifyapp.com` con `admin`/`admin`.
+
+El backend gratuito de Render sigue durmiéndose tras 15 minutos sin uso; el frontend en Amplify carga
+al instante y muestra la pantalla de espera mientras el backend despierta.
+
 
 ## Motivación:
 La principal motivación del proyecto es poder gestionar mis propios clientes o los clientes de una determinada asesoría energética como a sus empleados, para mejorar la gestión de los equipos comerciales y la organización de los clientes, pudiéndolos clasificar de manera clara y concisa. 
